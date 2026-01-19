@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate NFL Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background-color: #111;
+      color: #fff;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #ffcc00;
+    }
+    main {
+      padding: 20px 10%;
+    }
+    section {
+      margin-bottom: 50px;
+    }
+    section h2 {
+      font-size: 1.6rem;
+      border-bottom: 2px solid #ffcc00;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+    }
+
+    /* Cards for news/results */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .card h3 {
+      margin: 10px 0 5px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    /* Simulator Section */
+    #simulator input, #simulator select, #simulator button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      max-width: 200px;
+    }
+    #simulator button {
+      background-color: #ffcc00;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #simulator button:hover {
+      background-color: #e6b800;
+    }
+
+    /* Table Styles for Stats/Schedule */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    table th {
+      background-color: #111;
+      color: #fff;
+    }
+    table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    footer {
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+      padding: 15px 10%;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Ultimate NFL Hub</h1>
+    <nav>
+      <a href="#news">News</a>
+      <a href="#draft">Draft</a>
+      <a href="#simulator">Simulator</a>
+      <a href="#prospects">Prospects</a>
+      <a href="#results">Results</a>
+      <a href="#rumors">Rumors</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#stats">Stats</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- News Section -->
+    <section id="news">
+      <h2>NFL News</h2>
+      <div class="card-container">
+        <div class="card">
+          <img src="https://via.placeholder.com/300x150" alt="News Image">
+          <h3>Breaking NFL Story</h3>
+          <p>Latest updates and insights from the NFL world today.</p>
+        </div>
+        <div class="card">
+          <img src="https://via.placeholder.com/300x150" alt="News Image">
+          <h3>Player Injury Report</h3>
+          <p>Track the injuries affecting your favorite teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Draft News -->
+    <section id="draft">
+      <h2>Draft News</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>Top Draft Picks</h3>
+          <p>Analysis of the most promising prospects entering the draft.</p>
+        </div>
+        <div class="card">
+          <h3>Draft Rumors</h3>
+          <p>Who’s moving up or down in this year’s draft? Stay informed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulator -->
+    <section id="simulator">
+      <h2>Game Simulator</h2>
+      <p>Simulate matchups between your favorite teams:</p>
+      <select id="team1">
+        <option>Team A</option>
+        <option>Team B</option>
+        <option>Team C</option>
+      </select>
+      <select id="team2">
+        <option>Team A</option>
+        <option>Team B</option>
+        <option>Team C</option>
+      </select>
+      <button onclick="simulateGame()">Simulate</button>
+      <p id="simulationResult"></p>
+    </section>
+
+    <!-- Prospects -->
+    <section id="prospects">
+      <h2>Prospects</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>Quarterback Prospects</h3>
+          <p>Scouting report and stats of top QBs entering the league.</p>
+        </div>
+        <div class="card">
+          <h3>Defensive Stars</h3>
+          <p>Top defensive players to watch this season.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results">
+      <h2>Results</h2>
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Matchup</th>
+          <th>Score</th>
+        </tr>
+        <tr>
+          <td>Jan 20</td>
+          <td>Team A vs Team B</td>
+          <td>24-17</td>
+        </tr>
+        <tr>
+          <td>Jan 21</td>
+          <td>Team C vs Team D</td>
+          <td>31-28</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- Rumors -->
+    <section id="rumors">
+      <h2>NFL Rumors</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>Trade Buzz</h3>
+          <p>Latest trade rumors from around the league.</p>
+        </div>
+        <div class="card">
+          <h3>Free Agent Moves</h3>
+          <p>Who might be changing teams next?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule -->
+    <section id="schedule">
+      <h2>Schedule</h2>
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Matchup</th>
+          <th>Time</th>
+        </tr>
+        <tr>
+          <td>Jan 25</td>
+          <td>Team A vs Team D</td>
+          <td>7:00 PM</td>
+        </tr>
+        <tr>
+          <td>Jan 26</td>
+          <td>Team B vs Team C</td>
+          <td>8:00 PM</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats">
+      <h2>Stats</h2>
+      <table>
+        <tr>
+          <th>Player</th>
+          <th>Team</th>
+          <th>Passing Yards</th>
+          <th>Rushing Yards</th>
+          <th>Touchdowns</th>
+        </tr>
+        <tr>
+          <td>Player 1</td>
+          <td>Team A</td>
+          <td>3500</td>
+          <td>200</td>
+          <td>28</td>
+        </tr>
+        <tr>
+          <td>Player 2</td>
+          <td>Team B</td>
+          <td>4200</td>
+          <td>150</td>
+          <td>32</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Ultimate NFL Hub | All Rights Reserved
+  </footer>
+
+  <script>
+    function simulateGame() {
+      const team1 = document.getElementById('team1').value;
+      const team2 = document.getElementById('team2').value;
+      const score1 = Math.floor(Math.random() * 35);
+      const score2 = Math.floor(Math.random() * 35);
+      document.getElementById('simulationResult').innerText = `${team1} ${score1} - ${team2} ${score2}`;
+    }
+  </script>
+</body>
+</html>
+const API_KEY = "YOUR_API_KEY";
+fetch("https://api.clearsportsapi.com/api/v1/nfl/games?season=2025&week=1", {
+  headers: {
+    "Authorization": `Bearer ${API_KEY}`
+  }
+})
+  .then(res => res.json())
+  .then(data => {
+    // update the UI with live games
+    console.log(data);
+  });
+<section id="schedule">
+  <h2>Schedule</h2>
+  <table id="scheduleTable"></table>
+</section>
+
+<script>
+fetchSchedule();
+
+function fetchSchedule() {
+  fetch(`https://api.clearsportsapi.com/api/v1/nfl/games?season=2025`, {
+    headers: {"Authorization": `Bearer ${API_KEY}`}
+  })
+  .then(res => res.json())
+  .then(games => {
+    const table = document.getElementById("scheduleTable");
+    table.innerHTML = `<tr>
+      <th>Date</th><th>Matchup</th><th>Time</th>
+    </tr>`;
+    games.forEach(game => {
+      table.innerHTML += `
+      <tr>
+        <td>${new Date(game.scheduled_at).toLocaleDateString()}</td>
+        <td>${game.home_team.name} vs ${game.away_team.name}</td>
+        <td>${new Date(game.scheduled_at).toLocaleTimeString()}</td>
+      </tr>`;
+    });
+  });
+}
+</script>
+const express = require('express');
+const axios = require('axios');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+
+const PORT = process.env.PORT || 3000;
+const API_KEY = "YOUR_CLEARS_PORTS_API_KEY"; // Replace with your key
+const BASE_URL = "https://api.clearsportsapi.com/api/v1/nfl";
+
+// Proxy endpoint to get live scores
+app.get('/api/scores', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/games?season=2025&week=1`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Proxy endpoint to get news
+app.get('/api/news', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/news`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Proxy endpoint for stats
+app.get('/api/stats', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/player_stats`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Draft prospects endpoint
+app.get('/api/draft', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/draft_prospects`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate NFL Hub Live</title>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  h2 { color: #111; }
+  .card { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Ultimate NFL Hub Live</h1>
+
+<section id="liveScores">
+  <h2>Live Scores</h2>
+  <div id="scoresContainer">Loading...</div>
+</section>
+
+<section id="news">
+  <h2>Latest NFL News</h2>
+  <div id="newsContainer">Loading...</div>
+</section>
+
+<section id="draft">
+  <h2>Draft Prospects</h2>
+  <div id="draftContainer">Loading...</div>
+</section>
+
+<section id="stats">
+  <h2>Player Stats</h2>
+  <div id="statsContainer">Loading...</div>
+</section>
+
+<script>
+  async function fetchScores() {
+    const res = await fetch('http://localhost:3000/api/scores');
+    const data = await res.json();
+    const container = document.getElementById('scoresContainer');
+    container.innerHTML = '';
+    data.forEach(game => {
+      container.innerHTML += `
+        <div class="card">
+          ${game.home_team.name} ${game.home_score} - ${game.away_team.name} ${game.away_score}
+        </div>
+      `;
+    });
+  }
+
+  async function fetchNews() {
+    const res = await fetch('http://localhost:3000/api/news');
+    const data = await res.json();
+    const container = document.getElementById('newsContainer');
+    container.innerHTML = '';
+    data.forEach(article => {
+      container.innerHTML += `
+        <div class="card">
+          <h3>${article.title}</h3>
+          <p>${article.summary}</p>
+        </div>
+      `;
+    });
+  }
+
+  async function fetchDraft() {
+    const res = await fetch('http://localhost:3000/api/draft');
+    const data = await res.json();
+    const container = document.getElementById('draftContainer');
+    container.innerHTML = '';
+    data.forEach(player => {
+      container.innerHTML += `
+        <div class="card">
+          <h3>${player.name}</h3>
+          <p>Position: ${player.position} | College: ${player.college}</p>
+        </div>
+      `;
+    });
+  }
+
+  async function fetchStats() {
+    const res = await fetch('http://localhost:3000/api/stats');
+    const data = await res.json();
+    const container = document.getElementById('statsContainer');
+    container.innerHTML = '';
+    data.forEach(player => {
+      container.innerHTML += `
+        <div class="card">
+          ${player.name} (${player.team}) - Passing Yards: ${player.passing_yards}, Rushing Yards: ${player.rushing_yards}
+        </div>
+      `;
+    });
+  }
+
+  // Load all data
+  fetchScores();
+  fetchNews();
+  fetchDraft();
+  fetchStats();
+
+  // Optional: Refresh live scores every 60 seconds
+  setInterval(fetchScores, 60000);
+</script>
+
+</body>
+</html>
+const express = require('express');
+const axios = require('axios');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+
+const PORT = process.env.PORT || 3000;
+const API_KEY = "YOUR_CLEARS_PORTS_API_KEY"; // Replace with your key
+const BASE_URL = "https://api.clearsportsapi.com/api/v1/nfl";
+
+// Scores / Results
+app.get('/api/scores', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/games?season=2025&week=1`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// News
+app.get('/api/news', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/news`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// Draft / Prospects
+app.get('/api/draft', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/draft_prospects`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// Player Stats
+app.get('/api/stats', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/player_stats`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// Schedule
+app.get('/api/schedule', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/games?season=2025`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate NFL Hub Live</title>
+<style>
+  body { font-family: Arial; margin: 0; background:#f4f4f4; color:#111; }
+  header { background:#111; color:#fff; padding:15px 10%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; }
+  header h1 { margin:0; }
+  nav a { color:#fff; text-decoration:none; margin-left:20px; }
+  nav a:hover { color:#ffcc00; }
+  main { padding:20px 10%; }
+  h2 { border-bottom:2px solid #ffcc00; padding-bottom:5px; margin-bottom:15px; }
+  .card-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:15px; }
+  .card { background:#fff; padding:10px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  table th, table td { border:1px solid #ddd; padding:8px; text-align:left; }
+  table th { background:#111; color:#fff; }
+  table tr:nth-child(even) { background:#f9f9f9; }
+  button { padding:10px 15px; margin-top:5px; background:#ffcc00; border:none; cursor:pointer; font-weight:bold; }
+  button:hover { background:#e6b800; }
+  select { padding:8px; margin-right:5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ultimate NFL Hub</h1>
+  <nav>
+    <a href="#news">News</a>
+    <a href="#draft">Draft</a>
+    <a href="#scores">Scores</a>
+    <a href="#rumors">Rumors</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#stats">Stats</a>
+    <a href="#simulator">Simulator</a>
+  </nav>
+</header>
+
+<main>
+  <!-- News -->
+  <section id="news">
+    <h2>Latest NFL News</h2>
+    <div id="newsContainer" class="card-container">Loading...</div>
+  </section>
+
+  <!-- Draft / Prospects -->
+  <section id="draft">
+    <h2>Draft Prospects</h2>
+    <div id="draftContainer" class="card-container">Loading...</div>
+  </section>
+
+  <!-- Live Scores / Results -->
+  <section id="scores">
+    <h2>Live Scores / Results</h2>
+    <table id="scoresTable">
+      <tr><th>Home</th><th>Away</th><th>Score</th><th>Date</th></tr>
+    </table>
+  </section>
+
+  <!-- Rumors (from news endpoint with "rumor" keyword) -->
+  <section id="rumors">
+    <h2>NFL Rumors</h2>
+    <div id="rumorsContainer" class="card-container">Loading...</div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <table id="scheduleTable">
+      <tr><th>Date</th><th>Home</th><th>Away</th><th>Time</th></tr>
+    </table>
+  </section>
+
+  <!-- Player Stats -->
+  <section id="stats">
+    <h2>Player Stats</h2>
+    <table id="statsTable">
+      <tr><th>Player</th><th>Team</th><th>Passing Yards</th><th>Rushing Yards</th><th>Touchdowns</th></tr>
+    </table>
+  </section>
+
+  <!-- Simulator -->
+  <section id="simulator">
+    <h2>Game Simulator</h2>
+    <select id="team1"><option>Team A</option><option>Team B</option><option>Team C</option></select>
+    <select id="team2"><option>Team A</option><option>Team B</option><option>Team C</option></select>
+    <button onclick="simulateGame()">Simulate</button>
+    <p id="simulationResult"></p>
+  </section>
+</main>
+
+<script>
+const API_BASE = 'http://localhost:3000/api';
+
+// News
+async function loadNews() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('newsContainer');
+  container.innerHTML = '';
+  data.forEach(n => {
+    container.innerHTML += `<div class="card"><h3>${n.title}</h3><p>${n.summary}</p></div>`;
+  });
+}
+
+// Draft / Prospects
+async function loadDraft() {
+  const res = await fetch(`${API_BASE}/draft`);
+  const data = await res.json();
+  const container = document.getElementById('draftContainer');
+  container.innerHTML = '';
+  data.forEach(p => {
+    container.innerHTML += `<div class="card"><h3>${p.name}</h3><p>Position: ${p.position} | College: ${p.college}</p></div>`;
+  });
+}
+
+// Scores / Results
+async function loadScores() {
+  const res = await fetch(`${API_BASE}/scores`);
+  const data = await res.json();
+  const table = document.getElementById('scoresTable');
+  table.innerHTML = '<tr><th>Home</th><th>Away</th><th>Score</th><th>Date</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr>
+      <td>${g.home_team.name}</td><td>${g.away_team.name}</td>
+      <td>${g.home_score} - ${g.away_score}</td>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+    </tr>`;
+  });
+}
+
+// Rumors (from news with "rumor" keyword)
+async function loadRumors() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('rumorsContainer');
+  container.innerHTML = '';
+  data.filter(n => n.title.toLowerCase().includes("rumor")).forEach(r => {
+    container.innerHTML += `<div class="card"><h3>${r.title}</h3><p>${r.summary}</p></div>`;
+  });
+}
+
+// Schedule
+async function loadSchedule() {
+  const res = await fetch(`${API_BASE}/schedule`);
+  const data = await res.json();
+  const table = document.getElementById('scheduleTable');
+  table.innerHTML = '<tr><th>Date</th><th>Home</th><th>Away</th><th>Time</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+      <td>${g.home_team.name}</td>
+      <td>${g.away_team.name}</td>
+      <td>${new Date(g.scheduled_at).toLocaleTimeString()}</td>
+    </tr>`;
+  });
+}
+
+// Stats
+async function loadStats() {
+  const res = await fetch(`${API_BASE}/stats`);
+  const data = await res.json();
+  const table = document.getElementById('statsTable');
+  table.innerHTML = '<tr><th>Player</th><th>Team</th><th>Passing Yards</th><th>Rushing Yards</th><th>Touchdowns</th></tr>';
+  data.forEach(p => {
+    table.innerHTML += `<tr>
+      <td>${p.name}</td><td>${p.team}</td><td>${p.passing_yards}</td><td>${p.rushing_yards}</td><td>${p.touchdowns}</td>
+    </tr>`;
+  });
+}
+
+// Simulator
+function simulateGame() {
+  const t1 = document.getElementById('team1').value;
+  const t2 = document.getElementById('team2').value;
+  const s1 = Math.floor(Math.random()*35);
+  const s2 = Math.floor(Math.random()*35);
+  document.getElementById('simulationResult').innerText = `${t1} ${s1} - ${t2} ${s2}`;
+}
+
+// Load all
+loadNews(); loadDraft(); loadScores(); loadRumors(); loadSchedule(); loadStats();
+setInterval(loadScores, 60000); // refresh scores every minute
+</script>
+
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<canvas id="passingChart" width="400" height="200"></canvas>
+<script>
+async function loadPassingChart() {
+  const res = await fetch('http://localhost:3000/api/stats');
+  const data = await res.json();
+
+  // Take top 5 passers
+  const topPassers = data.sort((a,b) => b.passing_yards - a.passing_yards).slice(0,5);
+  
+  const ctx = document.getElementById('passingChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: topPassers.map(p => p.name),
+      datasets: [{
+        label: 'Passing Yards',
+        data: topPassers.map(p => p.passing_yards),
+        backgroundColor: '#ffcc00'
+      }]
+    },
+    options: { responsive:true }
+  });
+}
+loadPassingChart();
+</script>
+<section id="draftSimulator">
+  <h2>Draft Simulator</h2>
+  <select id="draftTeam">
+    <option>Team A</option>
+    <option>Team B</option>
+    <option>Team C</option>
+  </select>
+
+  <select id="draftPlayer">
+    <option value="1">QB - Player 1</option>
+    <option value="2">RB - Player 2</option>
+    <option value="3">WR - Player 3</option>
+  </select>
+
+  <button onclick="draftPlayer()">Draft</button>
+  <div id="draftResult"></div>
+</section>
+
+<script>
+function draftPlayer() {
+  const team = document.getElementById('draftTeam').value;
+  const player = document.getElementById('draftPlayer').selectedOptions[0].text;
+  const predicted = Math.floor(Math.random()*35)+200; // Simulate stat
+  document.getElementById('draftResult').innerHTML = 
+    `<p>${team} drafted ${player} – Predicted Yards: ${predicted}</p>`;
+}
+</script>
+const teams = {
+  "Team A": { color:"#002244", logo:"logos/teamA.png" },
+  "Team B": { color:"#4B92DB", logo:"logos/teamB.png" },
+  "Team C": { color:"#FF3C00", logo:"logos/teamC.png" }
+};
+table.innerHTML += `<tr style="background:${teams[g.home_team.name].color}20;">
+  <td><img src="${teams[g.home_team.name].logo}" width="25"> ${g.home_team.name}</td>
+  <td><img src="${teams[g.away_team.name].logo}" width="25"> ${g.away_team.name}</td>
+  <td>${g.home_score} - ${g.away_score}</td>
+  <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+</tr>`;
+const express = require('express');
+const axios = require('axios');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+
+const PORT = process.env.PORT || 3000;
+const API_KEY = "YOUR_CLEARS_PORTS_API_KEY"; // Replace with your key
+const BASE_URL = "https://api.clearsportsapi.com/api/v1/nfl";
+
+// Scores / Results
+app.get('/api/scores', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/games?season=2025&week=1`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// News
+app.get('/api/news', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/news`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// Draft / Prospects
+app.get('/api/draft', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/draft_prospects`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// Player Stats
+app.get('/api/stats', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/player_stats`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+// Schedule
+app.get('/api/schedule', async (req, res) => {
+  try {
+    const response = await axios.get(`${BASE_URL}/games?season=2025`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch (error) { res.status(500).json({ error: error.message }); }
+});
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate NFL Hub Live</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { margin:0; font-family:Arial; background:#f4f4f4; color:#111; }
+  header { background:#111; color:#fff; padding:15px 10%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+  header h1 { margin:0; }
+  nav a { color:#fff; text-decoration:none; margin-left:20px; }
+  nav a:hover { color:#ffcc00; }
+  main { padding:20px 10%; }
+  h2 { border-bottom:2px solid #ffcc00; padding-bottom:5px; margin-bottom:15px; }
+  .card-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:15px; }
+  .card { background:#fff; padding:10px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  table th, table td { border:1px solid #ddd; padding:8px; text-align:left; }
+  table th { background:#111; color:#fff; }
+  table tr:nth-child(even) { background:#f9f9f9; }
+  button { padding:10px 15px; margin-top:5px; background:#ffcc00; border:none; cursor:pointer; font-weight:bold; }
+  button:hover { background:#e6b800; }
+  select { padding:8px; margin-right:5px; }
+  img.team-logo { width:25px; vertical-align:middle; margin-right:5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ultimate NFL Hub</h1>
+  <nav>
+    <a href="#news">News</a>
+    <a href="#draft">Draft</a>
+    <a href="#scores">Scores</a>
+    <a href="#rumors">Rumors</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#stats">Stats</a>
+    <a href="#simulator">Simulator</a>
+  </nav>
+</header>
+
+<main>
+  <!-- News -->
+  <section id="news">
+    <h2>Latest NFL News</h2>
+    <div id="newsContainer" class="card-container">Loading...</div>
+  </section>
+
+  <!-- Draft / Prospects -->
+  <section id="draft">
+    <h2>Draft Prospects</h2>
+    <div id="draftContainer" class="card-container">Loading...</div>
+  </section>
+
+  <!-- Live Scores / Results -->
+  <section id="scores">
+    <h2>Live Scores / Results</h2>
+    <table id="scoresTable">
+      <tr><th>Home</th><th>Away</th><th>Score</th><th>Date</th></tr>
+    </table>
+  </section>
+
+  <!-- Rumors -->
+  <section id="rumors">
+    <h2>NFL Rumors</h2>
+    <div id="rumorsContainer" class="card-container">Loading...</div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <table id="scheduleTable">
+      <tr><th>Date</th><th>Home</th><th>Away</th><th>Time</th></tr>
+    </table>
+  </section>
+
+  <!-- Player Stats -->
+  <section id="stats">
+    <h2>Player Stats</h2>
+    <canvas id="passingChart" height="200"></canvas>
+    <table id="statsTable">
+      <tr><th>Player</th><th>Team</th><th>Passing Yards</th><th>Rushing Yards</th><th>Touchdowns</th></tr>
+    </table>
+  </section>
+
+  <!-- Simulator -->
+  <section id="simulator">
+    <h2>Game Simulator</h2>
+    <select id="team1"><option>Team A</option><option>Team B</option><option>Team C</option></select>
+    <select id="team2"><option>Team A</option><option>Team B</option><option>Team C</option></select>
+    <button onclick="simulateGame()">Simulate</button>
+    <p id="simulationResult"></p>
+  </section>
+
+  <!-- Draft Simulator -->
+  <section id="draftSimulator">
+    <h2>Interactive Draft Simulator</h2>
+    <select id="draftTeam"><option>Team A</option><option>Team B</option><option>Team C</option></select>
+    <select id="draftPlayer"><option value="1">QB - Player 1</option><option value="2">RB - Player 2</option><option value="3">WR - Player 3</option></select>
+    <button onclick="draftPlayer()">Draft</button>
+    <div id="draftResult"></div>
+  </section>
+</main>
+
+<script>
+const API_BASE = 'http://localhost:3000/api';
+
+// Example team logos & colors
+const teams = {
+  "Team A": { color:"#002244", logo:"https://via.placeholder.com/25/002244/fff?text=A" },
+  "Team B": { color:"#4B92DB", logo:"https://via.placeholder.com/25/4B92DB/fff?text=B" },
+  "Team C": { color:"#FF3C00", logo:"https://via.placeholder.com/25/FF3C00/fff?text=C" }
+};
+
+// Load News
+async function loadNews() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('newsContainer');
+  container.innerHTML = '';
+  data.forEach(n => {
+    container.innerHTML += `<div class="card"><h3>${n.title}</h3><p>${n.summary}</p></div>`;
+  });
+}
+
+// Load Draft / Prospects
+async function loadDraft() {
+  const res = await fetch(`${API_BASE}/draft`);
+  const data = await res.json();
+  const container = document.getElementById('draftContainer');
+  container.innerHTML = '';
+  data.forEach(p => {
+    container.innerHTML += `<div class="card"><h3>${p.name}</h3><p>Position: ${p.position} | College: ${p.college}</p></div>`;
+  });
+}
+
+// Load Scores
+async function loadScores() {
+  const res = await fetch(`${API_BASE}/scores`);
+  const data = await res.json();
+  const table = document.getElementById('scoresTable');
+  table.innerHTML = '<tr><th>Home</th><th>Away</th><th>Score</th><th>Date</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr style="background:${teams[g.home_team.name]?.color || '#fff'}20;">
+      <td><img class="team-logo" src="${teams[g.home_team.name]?.logo || '#'}">${g.home_team.name}</td>
+      <td><img class="team-logo" src="${teams[g.away_team.name]?.logo || '#'}">${g.away_team.name}</td>
+      <td>${g.home_score} - ${g.away_score}</td>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+    </tr>`;
+  });
+}
+
+// Load Rumors
+async function loadRumors() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('rumorsContainer');
+  container.innerHTML = '';
+  data.filter(n => n.title.toLowerCase().includes("rumor")).forEach(r => {
+    container.innerHTML += `<div class="card"><h3>${r.title}</h3><p>${r.summary}</p></div>`;
+  });
+}
+
+// Load Schedule
+async function loadSchedule() {
+  const res = await fetch(`${API_BASE}/schedule`);
+  const data = await res.json();
+  const table = document.getElementById('scheduleTable');
+  table.innerHTML = '<tr><th>Date</th><th>Home</th><th>Away</th><th>Time</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+      <td>${g.home_team.name}</td>
+      <td>${g.away_team.name}</td>
+      <td>${new Date(g.scheduled_at).toLocaleTimeString()}</td>
+    </tr>`;
+  });
+}
+
+// Load Stats + Chart
+async function loadStats() {
+  const res = await fetch(`${API_BASE}/stats`);
+  const data = await res.json();
+  // Table
+  const table = document.getElementById('statsTable');
+  table.innerHTML = '<tr><th>Player</th><th>Team</th><th>Passing Yards</th><th>Rushing Yards</th><th>Touchdowns</th></tr>';
+  data.forEach(p => {
+    table.innerHTML += `<tr>
+      <td>${p.name}</td><td>${p.team}</td><td>${p.passing_yards}</td><td>${p.rushing_yards}</td><td>${p.touchdowns}</td>
+    </tr>`;
+  });
+
+  // Chart
+  const topPassers = data.sort((a,b)=>b.passing_yards-a.passing_yards).slice(0,5);
+  const ctx = document.getElementById('passingChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: topPassers.map(p=>p.name),
+      datasets: [{ label:'Passing Yards', data:topPassers.map(p=>p.passing_yards), backgroundColor:'#ffcc00' }]
+    },
+    options:{responsive:true}
+  });
+}
+
+// Simulator
+function simulateGame() {
+  const t1 = document.getElementById('team1').value;
+  const t2 = document.getElementById('team2').value;
+  const s1 = Math.floor(Math.random()*35);
+  const s2 = Math.floor(Math.random()*35);
+  document.getElementById('simulationResult').innerText = `${t1} ${s1} - ${t2} ${s2}`;
+}
+
+// Draft Simulator
+function draftPlayer() {
+  const team = document.getElementById('draftTeam').value;
+  const player = document.getElementById('draftPlayer').selectedOptions[0].text;
+  const predicted = Math.floor(Math.random()*35)+200;
+  document.getElementById('draftResult').innerHTML = `<p>${team} drafted ${player} – Predicted Yards: ${predicted}</p>`;
+}
+
+// Load all
+loadNews(); loadDraft(); loadScores(); loadRumors(); loadSchedule(); loadStats();
+setInterval(loadScores, 60000);
+</script>
+
+</body>
+</html>
+.main-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+.news-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.news-card img { width:100%; height:150px; object-fit:cover; }
+.news-card h3 { padding:10px; margin:0; font-size:1.1rem; }
+.news-card p { padding:0 10px 10px 10px; font-size:0.9rem; color:#333; }
+.scores-table tr.home-team { background:#00224420; }
+.scores-table tr.away-team { background:#FF3C0020; }
+backgroundColor:'#ffcc00'
+app.get('/api/team/:team', async (req, res) => {
+  const team = req.params.team;
+  try {
+    const response = await axios.get(`${BASE_URL}/team/${team}`, {
+      headers: { Authorization: `Bearer ${API_KEY}` }
+    });
+    res.json(response.data);
+  } catch(err) { res.status(500).json({error:err.message}); }
+});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate NFL Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">🏈 NFL Hub</div>
+  <nav>
+    <a href="#news">News</a>
+    <a href="#scores">Scores</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#stats">Stats</a>
+    <a href="#draft">Draft</a>
+    <a href="#simulator">Simulator</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Top News Carousel -->
+  <section id="hero" class="carousel">
+    <div id="carouselContainer"></div>
+  </section>
+
+  <div class="main-grid">
+    <!-- Left Column -->
+    <div class="left-column">
+      <!-- Live Scores -->
+      <section id="scores">
+        <h2>Live Scores</h2>
+        <table id="scoresTable" class="scores-table">
+          <tr><th>Home</th><th>Away</th><th>Score</th><th>Date</th></tr>
+        </table>
+      </section>
+
+      <!-- Schedule -->
+      <section id="schedule">
+        <h2>Schedule</h2>
+        <table id="scheduleTable">
+          <tr><th>Date</th><th>Home</th><th>Away</th><th>Time</th></tr>
+        </table>
+      </section>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-column">
+      <!-- News Feed -->
+      <section id="news">
+        <h2>Latest News</h2>
+        <div id="newsContainer" class="card-container"></div>
+      </section>
+
+      <!-- Rumors -->
+      <section id="rumors">
+        <h2>Rumors</h2>
+        <div id="rumorsContainer" class="card-container"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Player Stats -->
+  <section id="stats">
+    <h2>Player Stats Leaderboards</h2>
+    <canvas id="passingChart" height="200"></canvas>
+    <table id="statsTable">
+      <tr><th>Player</th><th>Team</th><th>Passing Yards</th><th>Rushing Yards</th><th>TDs</th></tr>
+    </table>
+  </section>
+
+  <!-- Draft & Game Simulator -->
+  <div class="simulator-grid">
+    <!-- Draft Simulator -->
+    <section id="draft">
+      <h2>Draft Simulator</h2>
+      <select id="draftTeam"></select>
+      <select id="draftPlayer"></select>
+      <button onclick="draftPlayer()">Draft</button>
+      <div id="draftResult"></div>
+    </section>
+
+    <!-- Game Simulator -->
+    <section id="simulator">
+      <h2>Game Simulator</h2>
+      <select id="team1"></select>
+      <select id="team2"></select>
+      <button onclick="simulateGame()">Simulate</button>
+      <p id="simulationResult"></p>
+    </section>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>
+body { margin:0; font-family: Arial, sans-serif; background:#f4f4f4; color:#111; }
+header { background:#111; color:#fff; padding:10px 5%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+header .logo { font-size:1.5rem; font-weight:bold; }
+header nav a { color:#fff; margin-left:15px; text-decoration:none; font-weight:bold; }
+header nav a:hover { color:#ffcc00; }
+.main-grid { display:grid; grid-template-columns:2fr 1fr; gap:20px; padding:20px 5%; }
+.left-column, .right-column { display:flex; flex-direction:column; gap:20px; }
+.card-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:15px; }
+.card { background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); overflow:hidden; }
+.card img { width:100%; height:150px; object-fit:cover; }
+.card h3 { margin:10px; font-size:1.1rem; }
+.card p { margin:0 10px 10px 10px; color:#333; font-size:0.9rem; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+table th, table td { border:1px solid #ddd; padding:8px; text-align:left; }
+table th { background:#111; color:#fff; }
+table tr:nth-child(even) { background:#f9f9f9; }
+.scores-table tr { transition:background 0.3s; }
+button { padding:8px 12px; margin-top:5px; background:#ffcc00; border:none; cursor:pointer; font-weight:bold; }
+button:hover { background:#e6b800; }
+.simulator-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:20px 5%; }
+.carousel { position:relative; overflow:hidden; height:250px; margin-bottom:20px; }
+#carouselContainer { display:flex; transition:transform 0.5s ease-in-out; }
+const API_BASE = 'http://localhost:3000/api';
+
+// Teams (logos/colors)
+const teams = {
+  "Team A": { color:"#002244", logo:"https://via.placeholder.com/25/002244/fff?text=A" },
+  "Team B": { color:"#4B92DB", logo:"https://via.placeholder.com/25/4B92DB/fff?text=B" },
+  "Team C": { color:"#FF3C00", logo:"https://via.placeholder.com/25/FF3C00/fff?text=C" }
+};
+
+// Dropdowns for draft/game simulators
+const draftTeamSelect = document.getElementById('draftTeam');
+const draftPlayerSelect = document.getElementById('draftPlayer');
+const team1Select = document.getElementById('team1');
+const team2Select = document.getElementById('team2');
+Object.keys(teams).forEach(t => {
+  draftTeamSelect.innerHTML += `<option>${t}</option>`;
+  team1Select.innerHTML += `<option>${t}</option>`;
+  team2Select.innerHTML += `<option>${t}</option>`;
+});
+
+// Top News Carousel
+async function loadCarousel() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('carouselContainer');
+  container.innerHTML = '';
+  data.slice(0,5).forEach(n => {
+    container.innerHTML += `<div class="card"><img src="${n.image||'https://via.placeholder.com/400x150'}"><h3>${n.title}</h3></div>`;
+  });
+  // Auto-slide
+  let index=0;
+  setInterval(()=>{ index=(index+1)%5; container.style.transform = `translateX(-${index*100}%)`; },5000);
+}
+
+// Load News & Rumors
+async function loadNews() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('newsContainer');
+  const rumorsContainer = document.getElementById('rumorsContainer');
+  container.innerHTML = '';
+  rumorsContainer.innerHTML = '';
+  data.forEach(n => {
+    container.innerHTML += `<div class="card"><img src="${n.image||'https://via.placeholder.com/280x150'}"><h3>${n.title}</h3><p>${n.summary}</p></div>`;
+    if(n.title.toLowerCase().includes("rumor")) {
+      rumorsContainer.innerHTML += `<div class="card"><h3>${n.title}</h3><p>${n.summary}</p></div>`;
+    }
+  });
+}
+
+// Scores
+async function loadScores() {
+  const res = await fetch(`${API_BASE}/scores`);
+  const data = await res.json();
+  const table = document.getElementById('scoresTable');
+  table.innerHTML = '<tr><th>Home</th><th>Away</th><th>Score</th><th>Date</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr style="background:${teams[g.home_team.name]?.color||'#fff'}20;">
+      <td><img class="team-logo" src="${teams[g.home_team.name]?.logo||'#'}">${g.home_team.name}</td>
+      <td><img class="team-logo" src="${teams[g.away_team.name]?.logo||'#'}">${g.away_team.name}</td>
+      <td>${g.home_score} - ${g.away_score}</td>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+    </tr>`;
+  });
+}
+
+// Schedule
+async function loadSchedule() {
+  const res = await fetch(`${API_BASE}/schedule`);
+  const data = await res.json();
+  const table = document.getElementById('scheduleTable');
+  table.innerHTML = '<tr><th>Date</th><th>Home</th><th>Away</th><th>Time</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+      <td>${g.home_team.name}</td>
+      <td>${g.away_team.name}</td>
+      <td>${new Date(g.scheduled_at).toLocaleTimeString()}</td>
+    </tr>`;
+  });
+}
+
+// Stats + Chart
+async function loadStats() {
+  const res = await fetch(`${API_BASE}/stats`);
+  const data = await res.json();
+  const table = document.getElementById('statsTable');
+  table.innerHTML = '<tr><th>Player</th><th>Team</th><th>Passing Yards</th><th>Rushing Yards</th><th>TDs</th></tr>';
+  data.forEach(p => {
+    table.innerHTML += `<tr>
+      <td>${p.name}</td><td>${p.team}</td><td>${p.passing_yards}</td><td>${p.rushing_yards}</td><td>${p.touchdowns}</td>
+    </tr>`;
+  });
+  const topPassers = data.sort((a,b)=>b.passing_yards-a.passing_yards).slice(0,5);
+  const ctx = document.getElementById('passingChart').getContext('2d');
+  new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels:topPassers.map(p=>p.name),
+      datasets:[{label:'Passing Yards', data:topPassers.map(p=>p.passing_yards), backgroundColor:'#ffcc00'}]
+    },
+    options:{responsive:true}
+  });
+}
+
+// Draft Simulator
+function draftPlayer() {
+  const team = draftTeamSelect.value;
+  const player = draftPlayerSelect.selectedOptions[0].text;
+  const predicted = Math.floor(Math.random()*35)+200;
+  document.getElementById('draftResult').innerHTML = `<p>${team} drafted ${player} – Predicted Yards: ${predicted}</p>`;
+}
+
+// Game Simulator
+function simulateGame() {
+  const t1 = team1Select.value;
+  const t2 = team2Select.value;
+  const s1 = Math.floor(Math.random()*35);
+  const s2 = Math.floor(Math.random()*35);
+  document.getElementById('simulationResult').innerText = `${t1} ${s1} - ${t2} ${s2}`;
+}
+
+// Initialize
+loadCarousel(); loadNews(); loadScores(); loadSchedule(); loadStats();
+setInterval(loadScores,60000);
+/* News / Rumors Cards Hover */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hero carousel cards hover */
+.carousel .card:hover {
+  transform: scale(1.03);
+  transition: transform 0.3s ease;
+}
+
+/* Table rows hover */
+table tr:hover {
+  background: #ffcc0020;
+  transition: background 0.3s ease;
+}
+
+/* Scores table home/away highlight on hover */
+.scores-table tr:hover td {
+  color: #111;
+  font-weight: bold;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+}
+
+/* Buttons hover effect */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
+}
+/* Sections fade-in */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Visible state */
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+// JS to add 'visible' class on scroll
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  const triggerBottom = window.innerHeight * 0.85;
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom) {
+      section.classList.add('visible');
+    }
+  });
+});
+.carousel .card img {
+  transition: transform 0.5s ease;
+}
+.carousel .card:hover img {
+  transform: scale(1.05);
+}
+new Chart(ctx, {
+  type:'bar',
+  data:{
+    labels:topPassers.map(p=>p.name),
+    datasets:[{
+      label:'Passing Yards',
+      data:topPassers.map(p=>p.passing_yards),
+      backgroundColor:'#ffcc00'
+    }]
+  },
+  options:{
+    responsive:true,
+    animation: {
+      duration: 1500,
+      easing: 'easeOutQuart'
+    },
+    scales: {
+      y: { beginAtZero:true }
+    }
+  }
+});
+select:hover {
+  border-color: #ffcc00;
+  transform: scale(1.02);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+/* Basic body & header */
+body { margin:0; font-family: Arial, sans-serif; background:#f4f4f4; color:#111; }
+header { background:#111; color:#fff; padding:10px 5%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+header .logo { font-size:1.5rem; font-weight:bold; }
+header nav a { color:#fff; margin-left:15px; text-decoration:none; font-weight:bold; }
+header nav a:hover { color:#ffcc00; }
+
+/* Grid layout */
+.main-grid { display:grid; grid-template-columns:2fr 1fr; gap:20px; padding:20px 5%; }
+.left-column, .right-column { display:flex; flex-direction:column; gap:20px; }
+.simulator-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:20px 5%; }
+
+/* Card container & cards */
+.card-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:15px; }
+.card { background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); overflow:hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-5px); box-shadow:0 6px 15px rgba(0,0,0,0.2); }
+.card img { width:100%; height:150px; object-fit:cover; transition: transform 0.5s ease; }
+.card:hover img { transform: scale(1.05); }
+.card h3 { margin:10px; font-size:1.1rem; }
+.card p { margin:0 10px 10px 10px; color:#333; font-size:0.9rem; }
+
+/* Tables */
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+table th, table td { border:1px solid #ddd; padding:8px; text-align:left; transition: color 0.3s ease; }
+table th { background:#111; color:#fff; }
+table tr:nth-child(even) { background:#f9f9f9; }
+table tr:hover { background:#ffcc0020; font-weight:bold; }
+
+/* Scores table hover */
+.scores-table tr:hover td { color:#111; font-weight:bold; }
+
+/* Buttons */
+button { padding:8px 12px; margin-top:5px; background:#ffcc00; border:none; cursor:pointer; font-weight:bold; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+button:hover { transform: translateY(-2px); box-shadow:0 4px 8px rgba(0,0,0,0.2); }
+
+/* Dropdowns */
+select:hover { border-color:#ffcc00; transform: scale(1.02); transition: transform 0.2s ease, border-color 0.2s ease; }
+
+/* Sections fade-in animation */
+section { opacity:0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+section.visible { opacity:1; transform: translateY(0); }
+
+/* Hero carousel */
+.carousel { position:relative; overflow:hidden; height:250px; margin-bottom:20px; }
+#carouselContainer { display:flex; transition:transform 0.5s ease-in-out; }
+const API_BASE = 'http://localhost:3000/api';
+const teams = {
+  "Team A": { color:"#002244", logo:"https://via.placeholder.com/25/002244/fff?text=A" },
+  "Team B": { color:"#4B92DB", logo:"https://via.placeholder.com/25/4B92DB/fff?text=B" },
+  "Team C": { color:"#FF3C00", logo:"https://via.placeholder.com/25/FF3C00/fff?text=C" }
+};
+
+const draftTeamSelect = document.getElementById('draftTeam');
+const draftPlayerSelect = document.getElementById('draftPlayer');
+const team1Select = document.getElementById('team1');
+const team2Select = document.getElementById('team2');
+Object.keys(teams).forEach(t => {
+  draftTeamSelect.innerHTML += `<option>${t}</option>`;
+  team1Select.innerHTML += `<option>${t}</option>`;
+  team2Select.innerHTML += `<option>${t}</option>`;
+});
+
+// Top News Carousel
+async function loadCarousel() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('carouselContainer');
+  container.innerHTML = '';
+  data.slice(0,5).forEach(n => {
+    container.innerHTML += `<div class="card"><img src="${n.image||'https://via.placeholder.com/400x150'}"><h3>${n.title}</h3></div>`;
+  });
+  // Auto-slide
+  let index=0;
+  setInterval(()=>{ index=(index+1)%5; container.style.transform = `translateX(-${index*100}%)`; },5000);
+}
+
+// News & Rumors
+async function loadNews() {
+  const res = await fetch(`${API_BASE}/news`);
+  const data = await res.json();
+  const container = document.getElementById('newsContainer');
+  const rumorsContainer = document.getElementById('rumorsContainer');
+  container.innerHTML = ''; rumorsContainer.innerHTML = '';
+  data.forEach(n => {
+    container.innerHTML += `<div class="card"><img src="${n.image||'https://via.placeholder.com/280x150'}"><h3>${n.title}</h3><p>${n.summary}</p></div>`;
+    if(n.title.toLowerCase().includes("rumor")) rumorsContainer.innerHTML += `<div class="card"><h3>${n.title}</h3><p>${n.summary}</p></div>`;
+  });
+}
+
+// Scores
+async function loadScores() {
+  const res = await fetch(`${API_BASE}/scores`);
+  const data = await res.json();
+  const table = document.getElementById('scoresTable');
+  table.innerHTML = '<tr><th>Home</th><th>Away</th><th>Score</th><th>Date</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr style="background:${teams[g.home_team.name]?.color||'#fff'}20;">
+      <td><img class="team-logo" src="${teams[g.home_team.name]?.logo||'#'}">${g.home_team.name}</td>
+      <td><img class="team-logo" src="${teams[g.away_team.name]?.logo||'#'}">${g.away_team.name}</td>
+      <td>${g.home_score} - ${g.away_score}</td>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+    </tr>`;
+  });
+}
+
+// Schedule
+async function loadSchedule() {
+  const res = await fetch(`${API_BASE}/schedule`);
+  const data = await res.json();
+  const table = document.getElementById('scheduleTable');
+  table.innerHTML = '<tr><th>Date</th><th>Home</th><th>Away</th><th>Time</th></tr>';
+  data.forEach(g => {
+    table.innerHTML += `<tr>
+      <td>${new Date(g.scheduled_at).toLocaleDateString()}</td>
+      <td>${g.home_team.name}</td>
+      <td>${g.away_team.name}</td>
+      <td>${new Date(g.scheduled_at).toLocaleTimeString()}</td>
+    </tr>`;
+  });
+}
+
+// Stats + Chart
+async function loadStats() {
+  const res = await fetch(`${API_BASE}/stats`);
+  const data = await res.json();
+  const table = document.getElementById('statsTable');
+  table.innerHTML = '<tr><th>Player</th><th>Team</th><th>Passing Yards</th><th>Rushing Yards</th><th>TDs</th></tr>';
+  data.forEach(p => {
+    table.innerHTML += `<tr>
+      <td>${p.name}</td><td>${p.team}</td><td>${p.passing_yards}</td><td>${p.rushing_yards}</td><td>${p.touchdowns}</td>
+    </tr>`;
+  });
+  const topPassers = data.sort((a,b)=>b.passing_yards-a.passing_yards).slice(0,5);
+  const ctx = document.getElementById('passingChart').getContext('2d');
+  new Chart(ctx, {
+    type:'bar',
+    data:{ labels:topPassers.map(p=>p.name), datasets:[{label:'Passing Yards', data:topPassers.map(p=>p.passing_yards), backgroundColor:'#ffcc00'}] },
+    options:{ responsive:true, animation:{duration:1500, easing:'easeOutQuart'}, scales:{y:{beginAtZero:true}} }
+  });
+}
+
+// Draft Simulator
+function draftPlayer() {
+  const team = draftTeamSelect.value;
+  const player = draftPlayerSelect.selectedOptions[0].text;
+  const predicted = Math.floor(Math.random()*35)+200;
+  document.getElementById('draftResult').innerHTML = `<p>${team} drafted ${player} – Predicted Yards: ${predicted}</p>`;
+}
+
+// Game Simulator
+function simulateGame() {
+  const t1 = team1Select.value;
+  const t2 = team2Select.value;
+  const s1 = Math.floor(Math.random()*35);
+  const s2 = Math.floor(Math.random()*35);
+  document.getElementById('simulationResult').innerText = `${t1} ${s1} - ${t2} ${s2}`;
+}
+
+// Section fade-in on scroll
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', () => {
+  const triggerBottom = window.innerHeight * 0.85;
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom) section.classList.add('visible');
+  });
+});
+
+// Initialize all
+loadCarousel(); loadNews(); loadScores(); loadSchedule(); loadStats();
+setInterval(loadScores,60000);
+// Animate number counting up
+function animateValue(element, start, end, duration) {
+  let range = end - start;
+  let startTime = null;
+
+  function step(timestamp) {
+    if(!startTime) startTime = timestamp;
+    let progress = timestamp - startTime;
+    let value = Math.floor(start + (range * (progress / duration)));
+    if(range > 0 ? value > end : value < end) value = end;
+    element.innerText = value;
+    if(progress < duration) window.requestAnimationFrame(step);
+  }
+  window.requestAnimationFrame(step);
+}
+function simulateGame() {
+  const t1 = team1Select.value;
+  const t2 = team2Select.value;
+  const s1 = Math.floor(Math.random()*35);
+  const s2 = Math.floor(Math.random()*35);
+
+  const resultEl = document.getElementById('simulationResult');
+  resultEl.innerHTML = `${t1} <span id="score1">0</span> - ${t2} <span id="score2">0</span>`;
+
+  const score1El = document.getElementById('score1');
+  const score2El = document.getElementById('score2');
+
+  animateValue(score1El, 0, s1, 1000); // animate for 1 second
+  animateValue(score2El, 0, s2, 1000);
+}
+function draftPlayer() {
+  const team = draftTeamSelect.value;
+  const player = draftPlayerSelect.selectedOptions[0].text;
+  const predicted = Math.floor(Math.random()*35)+200;
+
+  const draftResultEl = document.getElementById('draftResult');
+  draftResultEl.innerHTML = `${team} drafted ${player} – Predicted Yards: <span id="predictedYards">0</span>`;
+
+  const predictedEl = document.getElementById('predictedYards');
+  animateValue(predictedEl, 0, predicted, 1200); // animate over 1.2 seconds
+}
+{
+  "name": "nfl-hub",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}
